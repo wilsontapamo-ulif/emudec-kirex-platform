@@ -1,0 +1,18 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: emudec-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: emudec
+      POSTGRES_PASSWORD: emudec_local_2026
+      POSTGRES_DB: emudec_kirex
+    ports: ["5432:5432"]
+    volumes: ["emudec_pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U emudec -d emudec_kirex"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+volumes:
+  emudec_pgdata:

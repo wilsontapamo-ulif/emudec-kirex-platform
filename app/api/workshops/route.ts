@@ -1,0 +1,1 @@
+import {NextResponse} from 'next/server';import {db} from '@/lib/db';export async function GET(){const items=await db.workshop.findMany({where:{status:'PUBLISHED'},orderBy:{startsAt:'asc'},include:{_count:{select:{registrations:true}}}});return NextResponse.json(items);}

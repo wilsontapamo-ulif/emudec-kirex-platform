@@ -1,0 +1,128 @@
+generator client { provider = "prisma-client-js" }
+datasource db {
+ provider = "postgresql"
+ url = env("DATABASE_URL")
+}
+
+enum Role {
+ ADMIN
+ STAFF
+}
+enum DonationStatus {
+ PENDING
+ CONFIRMED
+ REJECTED
+}
+enum PaymentMethod {
+ MTN_MOMO
+ ORANGE_MONEY
+ CARD
+ BANK_TRANSFER
+}
+enum WorkshopStatus {
+ DRAFT
+ PUBLISHED
+ CLOSED
+}
+enum OrderStatus {
+ PENDING
+ PAID
+ PROCESSING
+ SHIPPED
+ COMPLETED
+ CANCELLED
+}
+enum ProductType {
+ PHYSICAL
+ PDF
+}
+enum Fulfillment {
+ DELIVERY
+ PICKUP
+}
+
+model User {
+ id String @id @default(cuid())
+ name String
+ email String @unique
+ passwordHash String
+ role Role @default(ADMIN)
+ createdAt DateTime @default(now())
+}
+model Donation {
+ id String @id @default(cuid())
+ reference String @unique
+ donorName String
+ email String?
+ phone String?
+ amount Int
+ currency String @default("XAF")
+ method PaymentMethod
+ message String?
+ status DonationStatus @default(PENDING)
+ createdAt DateTime @default(now())
+}
+model Workshop {
+ id String @id @default(cuid())
+ title String
+ slug String @unique
+ description String
+ city String
+ venue String
+ startsAt DateTime
+ endsAt DateTime
+ capacity Int @default(30)
+ status WorkshopStatus @default(PUBLISHED)
+ createdAt DateTime @default(now())
+ registrations Registration[]
+}
+model Registration {
+ id String @id @default(cuid())
+ workshopId String
+ workshop Workshop @relation(fields:[workshopId], references:[id], onDelete:Cascade)
+ fullName String
+ email String?
+ phone String
+ age Int?
+ attended Boolean @default(false)
+ createdAt DateTime @default(now())
+ @@unique([workshopId, phone])
+}
+model Product {
+ id String @id @default(cuid())
+ title String
+ slug String @unique
+ description String
+ type ProductType
+ price Int
+ stock Int @default(0)
+ coverUrl String?
+ pdfUrl String?
+ orderItems OrderItem[]
+ active Boolean @default(true)
+ createdAt DateTime @default(now())
+}
+model Order {
+ id String @id @default(cuid())
+ reference String @unique
+ customerName String
+ email String
+ phone String
+ address String?
+ city String
+ fulfillment Fulfillment
+ method PaymentMethod
+ total Int
+ status OrderStatus @default(PENDING)
+ createdAt DateTime @default(now())
+ items OrderItem[]
+}
+model OrderItem {
+ id String @id @default(cuid())
+ orderId String
+ order Order @relation(fields:[orderId], references:[id], onDelete:Cascade)
+ productId String
+ product Product @relation(fields:[productId], references:[id])
+ quantity Int
+ unitPrice Int
+}
