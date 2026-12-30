@@ -41,9 +41,9 @@ window.addEventListener('scroll', () => {
   }
 }, { passive: true });
 
-// Carnet de lecture : les entrées restent dans le navigateur de la famille.
 const readingForm = document.querySelector('#readingForm');
-const readingStoreKey = 'kirex-reading-passport-v1';
+if (readingForm) {
+  const readingStoreKey = 'kirex-reading-passport-v1';
 const goalStoreKey = 'kirex-reading-goal-v1';
 const readingFeedback = document.querySelector('#readingFeedback');
 const readingGoal = document.querySelector('#readingGoal');
@@ -107,6 +107,7 @@ readingForm.addEventListener('submit', (event) => {
   renderReadingWeek();
 });
 renderReadingWeek();
+}
 const kirexChapter = document.querySelector('#kirex');
 const storyStage = document.querySelector('.story-stage');
 if (kirexChapter && storyStage) {
