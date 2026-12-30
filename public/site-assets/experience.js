@@ -140,7 +140,7 @@ if (kirexChapter && storyStage) {
     const turns = [smoothRange(progress, 0.3, 0.5), smoothRange(progress, 0.49, 0.69), smoothRange(progress, 0.68, 0.88)];
     kirexChapter.style.setProperty('--story-progress', String(progress));
     kirexChapter.style.setProperty('--story-percent', `${progress * 100}%`);
-    const colorStops = [[0, [255, 243, 232]], [0.34, [255, 216, 186]], [0.67, [255, 239, 204]], [1, [255, 248, 237]]];
+    const colorStops = [[0, [230, 241, 255]], [0.34, [198, 222, 248]], [0.67, [222, 237, 255]], [1, [244, 249, 255]]];
     const colorIndex = colorStops.findIndex(([stop]) => stop >= progress);
     const leftStop = colorStops[Math.max(0, colorIndex - 1)];
     const rightStop = colorStops[Math.max(0, colorIndex)];
